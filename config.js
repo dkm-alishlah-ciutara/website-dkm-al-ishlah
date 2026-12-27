@@ -1,8 +1,6 @@
-// Konfigurasi publik Supabase. Publishable key aman dipakai di browser bila RLS aktif.
-// Jangan pernah masukkan service_role/secret key ke file ini.
+/* Isi hanya dengan Project URL dan publishable/anon key dari project Supabase milik DKM.
+   JANGAN PERNAH memasukkan service_role key atau secret key ke file website publik. */
 window.DKM_CONFIG = {
-  SUPABASE_URL: 'https://toihvimtiicxvftedxcn.supabase.co',
-  SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_v-n5Vd941uH1_PCevq3uAQ_z_Q3LpQ7',
-  SITE_NAME: 'Masjid Jami Al-Ishlah',
-  ADMIN_EMAIL_HINT: 'dafaaprizal74@gmail.com'
+  SUPABASE_URL: 'ISI_PROJECT_URL_SUPABASE',
+  SUPABASE_ANON_KEY: 'ISI_PUBLISHABLE_ATAU_ANON_KEY'
 };
