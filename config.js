@@ -1,6 +1,6 @@
-/* Isi hanya dengan Project URL dan publishable/anon key dari project Supabase milik DKM.
-   JANGAN PERNAH memasukkan service_role key atau secret key ke file website publik. */
+/* KONFIGURASI SUPABASE DKM MASJID JAMI AL-ISHLAH */
+
 window.DKM_CONFIG = {
-  SUPABASE_URL: 'ISI_PROJECT_URL_SUPABASE',
-  SUPABASE_ANON_KEY: 'ISI_PUBLISHABLE_ATAU_ANON_KEY'
+  SUPABASE_URL: 'ISI_PROJECT_URL_DI_SINI',
+  SUPABASE_ANON_KEY: 'ISI_PUBLISHABLE_KEY_DI_SINI'
 };
