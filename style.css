@@ -8,3 +8,5 @@
 /* Password recovery touch target */
 .forgot-password-btn{display:flex!important;position:relative;z-index:5;pointer-events:auto;touch-action:manipulation;appearance:none;-webkit-appearance:none;width:100%;min-height:52px;align-items:center;justify-content:center;margin:14px 0 12px;padding:14px 18px;border:1px solid #0c4638;border-radius:4px;background:#f7f5ef;color:#0c4638;font:700 14px 'DM Sans',sans-serif;cursor:pointer;text-align:center;}
 .forgot-password-btn:hover,.forgot-password-btn:focus-visible{background:#e9e4d8;outline:2px solid #c6a66a;outline-offset:2px;}
+
+#resetPasswordForm[hidden],#loginForm[hidden]{display:none!important}#resetPasswordForm{margin-top:18px}
