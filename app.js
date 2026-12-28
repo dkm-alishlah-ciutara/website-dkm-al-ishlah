@@ -3,7 +3,27 @@
  $('#year').textContent=new Date().getFullYear();$('#menuBtn').addEventListener('click',()=>$('#nav').classList.toggle('open'));document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#nav').classList.remove('open')));
  const modal=$('#loginModal'),dash=$('#dashboard');$('#openLogin').onclick=()=>modal.classList.add('show');$('#closeLogin').onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
  let client=null,selected=books[0][0];const cfg=window.DKM_CONFIG||{};const configured=cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_URL.startsWith('ISI_')&&!cfg.SUPABASE_ANON_KEY.startsWith('ISI_');
+
  if(configured&&window.supabase)client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+ const loginForm=$('#loginForm'),resetForm=$('#resetPasswordForm');
+ if(client){
+  client.auth.onAuthStateChange((event)=>{
+   if(event==='PASSWORD_RECOVERY'){
+    loginForm.hidden=true;resetForm.hidden=false;modal.classList.add('show');$('#resetMessage').textContent='Tautan valid. Silakan buat kata sandi baru.';
+   }
+  });
+ }
+ resetForm.addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('#resetMessage'),password=$('#newPassword').value,confirm=$('#confirmPassword').value;
+  if(password.length<8){msg.textContent='Kata sandi minimal 8 karakter.';return}
+  if(password!==confirm){msg.textContent='Kedua kata sandi belum sama.';return}
+  if(!client){msg.textContent='Koneksi Supabase belum tersedia.';return}
+  msg.textContent='Menyimpan kata sandi baru…';
+  try{const {error}=await client.auth.updateUser({password});if(error){msg.textContent='Gagal memperbarui kata sandi: '+error.message;return}
+   await client.auth.signOut();resetForm.reset();resetForm.hidden=true;loginForm.hidden=false;$('#loginMessage').textContent='Kata sandi berhasil diperbarui. Silakan masuk menggunakan kata sandi baru.';
+  }catch(err){msg.textContent='Server tidak dapat dijangkau. Coba kembali.'}
+ });
+
  $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('#loginMessage');if(!client){msg.textContent='Koneksi Supabase belum dikonfigurasi. Hubungi pengelola website.';return}msg.textContent='Memeriksa akun…';let result;try{result=await client.auth.signInWithPassword({email:$('#email').value,password:$('#password').value})}catch(err){msg.textContent='Tidak dapat menjangkau server Supabase. Periksa koneksi internet dan konfigurasi proyek.';return}const {data,error}=result;if(error){msg.textContent=error.message==='Invalid login credentials'?'Email atau kata sandi tidak cocok. Gunakan tombol Lupa Kata Sandi untuk membuat kata sandi baru.':(error.message.toLowerCase().includes('rate limit')?'Permintaan email terlalu sering. Tunggu beberapa saat sebelum mencoba lagi.':'Login gagal: '+error.message);return}const {data:admin,error:adminErr}=await client.from('dkm_admins').select('user_id,role,is_active').eq('user_id',data.user.id).eq('is_active',true).maybeSingle();if(adminErr||!admin){await client.auth.signOut();msg.textContent='Akun belum terdaftar atau belum diaktifkan sebagai admin DKM.';return}modal.classList.remove('show');dash.classList.add('show');loadBooks();});
  $('#forgotPassword').addEventListener('click',async()=>{const msg=$('#loginMessage');const email=$('#email').value.trim();if(!client){msg.textContent='Koneksi Supabase belum tersedia.';return}if(!email){msg.textContent='Masukkan alamat email admin terlebih dahulu.';$('#email').focus();return}msg.textContent='Mengirim tautan pemulihan kata sandi…';try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.href.split('#')[0]});msg.textContent=error?(error.message.toLowerCase().includes('rate limit')?'Email pemulihan terlalu sering diminta. Tunggu beberapa saat.':'Gagal mengirim tautan: '+error.message):'Jika email terdaftar, tautan pemulihan telah dikirim. Periksa kotak masuk dan folder spam.'}catch(err){msg.textContent='Server Supabase tidak dapat dijangkau dari website. Ini bukan kesalahan kata sandi. Periksa status proyek dan URL Supabase.'}});
  $('#logout').onclick=async()=>{if(client)await client.auth.signOut();dash.classList.remove('show')};
