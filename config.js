@@ -1,4 +1,4 @@
 window.DKM_CONFIG = {
   SUPABASE_URL: 'https://drogtdylbwyssfinkmr.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_H-SrNGfSa-EPh2qBeitDLA_YYqepz_K'
+  SUPABASE_ANON_KEY: 'sb_publishable_T1NfJAFd3WV9O09pCTLazw_ehZYPtjF'
 };
